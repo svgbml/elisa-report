@@ -33,6 +33,8 @@ Installeren is niet nodig. Op het startscherm staat een verzonnen voorbeeld.
 
 Je bestanden blijven op je eigen computer. Zodra je een bestand opent, blokkeert de browser elke verbinding. Het programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is; uitzetten kan bij *Uitleg*. Met *Bijwerken* vervangt het zichzelf in Chrome en Edge. In andere browsers download je zo het nieuwe bestand.
 
+*Feedback geven op GitHub* (bij *Uitleg*) opent een bericht met alleen de naam en versie van dit programma, je browser en de taal ingevuld. Je leest het na en verstuurt het zelf.
+
 ## Waar je op moet letten
 
 - Het protocol van je kit of lab gaat voor. Neem daaruit het model, de weging en de grenzen over.
