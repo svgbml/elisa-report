@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>ELISA-rapport</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="app"></h1>
+  <label class="file act"><span data-t="choose"></span><input type="file" id="files" multiple accept=".csv,.tsv,.txt,.asc,.xlsx,.xlsm,.json"></label>
+  <p id="status" role="status"></p>
+  <div class="tools">
+    <label><span class="sr" data-t="theme"></span><select id="theme"></select></label>
+    <button type="button" id="clear" data-t="clear"></button>
+    <button type="button" id="help" data-t="help"></button>
+    <button type="button" id="lang"></button>
+  </div>
+</header>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<ul id="problems" role="alert" hidden></ul>
+<main id="start">
+  <div class="lead">
+    <h2 data-t="startTitle"></h2>
+    <p data-t="startText"></p>
+    <div class="line"><button type="button" id="example" class="act" data-t="example"></button><span data-t="privacy"></span></div>
+    <p class="dim" data-t="startFormats"></p>
+  </div>
+  <figure><div id="startFigure"></div><figcaption class="dim" data-t="startFigure"></figcaption></figure>
+</main>
+<main id="work" hidden>
+  <div id="bench">
+    <section aria-labelledby="plateTitle">
+      <div class="bar"><h2 id="plateTitle" data-t="plate"></h2>
+        <label><span data-t="measure"></span> <select id="main"></select></label>
+        <label><span data-t="reference"></span> <select id="ref"></select></label>
+      </div>
+      <ul id="warnings"></ul>
+      <label class="check" id="repairLine" hidden><input type="checkbox" id="repair"><span data-t="repair"></span></label>
+      <div id="plate" tabindex="0" role="application"></div>
+      <p id="picked" role="status"></p>
+      <form id="assign">
+        <fieldset id="types"><legend data-t="whatIsIt"></legend></fieldset>
+        <div class="fields">
+          <label data-for="std"><span data-t="a_top"></span><input type="text" id="aTop" inputmode="decimal"></label>
+          <label data-for="std"><span data-t="a_step"></span><input type="text" id="aStep" inputmode="decimal" value="2"></label>
+          <label data-for="sample"><span data-t="a_name"></span><input type="text" id="aName" value="M1"></label>
+          <label data-for="ctrl"><span data-t="a_ctrlName"></span><input type="text" id="aCtrl" value="QC"></label>
+          <label data-for="sample ctrl"><span data-t="a_dil"></span><input type="text" id="aDil" inputmode="decimal" value="1"></label>
+          <label data-for="sample"><span data-t="a_group"></span><input type="text" id="aGroup"></label>
+          <label data-for="ctrl"><span data-t="a_expected"></span><input type="text" id="aExpected" inputmode="decimal"></label>
+          <label data-for="std sample"><span data-t="a_rep"></span><select id="aRep"></select></label>
+          <label data-for="std sample"><span data-t="a_order"></span><select id="aOrder"></select></label>
+        </div>
+        <div class="bar"><button class="act" id="apply" data-t="apply"></button><button type="button" id="exclude" data-t="exclude"></button><button type="button" id="undo" data-t="undo"></button></div>
+      </form>
+      <div class="bar"><button type="button" id="pasteLayout" data-t="pasteLayout"></button><button type="button" id="saveLayout" data-t="saveLayout"></button></div>
+    </section>
+    <section aria-labelledby="calcTitle">
+      <h2 id="calcTitle" data-t="calc"></h2>
+      <div class="fields">
+        <label class="wide"><span data-t="model"></span><select id="model"></select></label>
+        <label><span data-t="weight"></span><select id="weight"></select></label>
+        <label><span data-t="cvMax"></span><input type="text" id="cvMax" inputmode="decimal"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="blank"><span data-t="blankUse"></span></label>
+      <label class="check" id="zeroLine" hidden><input type="checkbox" id="zeroFit"><span data-t="zeroFit"></span></label>
+      <details id="compareBox"><summary data-t="compare"></summary><p class="dim" data-t="compareHelp"></p><div class="scroll"><table id="compareTable"></table></div></details>
+    </section>
+    <section aria-labelledby="namesTitle">
+      <h2 id="namesTitle" data-t="names"></h2>
+      <p class="dim" data-t="namesHelp"></p>
+      <div id="names" class="scroll"></div>
+      <div id="left" hidden><h3 data-t="left"></h3><div id="leftList"></div></div>
+    </section>
+  </div>
+  <section id="desk" aria-labelledby="reportTitle">
+    <div class="bar"><h2 id="reportTitle" data-t="report"></h2>
+      <button type="button" id="saveWord" class="act" data-t="saveWord"></button>
+      <button type="button" id="saveExcel" data-t="saveExcel"></button>
+      <button type="button" id="copyTable" data-t="copyTable"></button>
+    </div>
+    <p id="saved" role="status"></p>
+    <div class="fields">
+      <label><span data-t="analyte"></span><input type="text" id="analyte" autocomplete="off"></label>
+      <label><span data-t="unit"></span><input type="text" id="unit" autocomplete="off" list="units" placeholder="pg/mL"></label>
+      <label class="wide"><span data-t="title"></span><input type="text" id="reportName" autocomplete="off"></label>
+      <label><span data-t="figure2"></span><select id="figure2"></select></label>
+    </div>
+    <datalist id="units"><option>pg/mL</option><option>ng/mL</option><option>µg/mL</option><option>U/mL</option><option>nmol/L</option></datalist>
+    <div class="bar"><label class="check"><input type="checkbox" id="showStd"><span data-t="showStd"></span></label><label class="check"><input type="checkbox" id="showPlate"><span data-t="showPlate"></span></label></div>
+    <article id="paper"></article>
+  </section>
+</main>
+<div id="hint" hidden><span data-t="release"></span></div>
+<dialog id="layoutBox" aria-labelledby="layoutTitle">
+  <h2 id="layoutTitle" data-t="layoutTitle"></h2>
+  <p id="layoutHelp" data-t="layoutHelp"></p>
+  <textarea id="layoutText" rows="9" spellcheck="false" aria-describedby="layoutHelp layoutState"></textarea>
+  <p id="layoutState" role="status"></p>
+  <label><span data-t="layoutWhat"></span> <select id="layoutField"></select></label>
+  <div class="bar"><button type="button" id="layoutAdd" class="act" data-t="add"></button><button type="button" id="layoutCancel" data-t="cancel"></button></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="bar"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="read.js"></script>
+<script src="plate.js"></script>
+<script src="elisa.js"></script>
+<script src="figure.js"></script>
+<script src="report.js"></script>
+<script src="office.js"></script>
+<script src="example.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

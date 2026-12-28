@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/Elisa-Report.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Het voorbeeld in ELISA-rapport: links de plaat, rechts het verslag", "steps": [{ "click": "#example" }] }
+  ]
+}
