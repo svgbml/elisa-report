@@ -5,6 +5,7 @@ Maakt van de export van een plate reader een ELISA-verslag: kalibratielijn, tabe
 *English: turns a plate reader export into a finished ELISA report (standard curve, tables, figures, Word and Excel), offline in your browser. Use the English button at the top right.*
 
 <!-- screenshots:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img src="docs/screenshots/overview.png" alt="Het voorbeeld in ELISA-rapport: links de plaat, rechts het verslag" width="1200"></picture>
 <!-- screenshots:end -->
 
 ## Gebruiken
